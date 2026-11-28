@@ -1,30 +1,30 @@
-import os
-import json
-import logging
-from datetime import datetime
-from fastapi import FastAPI, HTTPException, Depends
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from groq import AsyncGroq
-from sqlalchemy.orm import Session
-from dotenv import load_dotenv
+import os # importa uma biblioteca que permite ao Python interagir com arquivos, pastas e recursos do sistema operacional.
+import json # é um comando do Python utilizado para importar a biblioteca JSON, que permite trabalhar com dados no formato JSON. (JavaScript Object Notation)
+import logging # é um comando do Python utilizado para importar a biblioteca logging, que serve para registrar mensagens, avisos e erros durante a execução de um programa.
+from datetime import datetime # é um comando do Python utilizado para importar a classe datetime, que permite trabalhar com datas e horários.
+from fastapi import FastAPI, HTTPException, Depends # é um comando do Python utilizado para importar três recursos da biblioteca FastAPI, que ajudam a criar APIs e controlar seu funcionamento.
+from fastapi.middleware.cors import CORSMiddleware # é um comando do Python utilizado para importar um recurso do FastAPI que permite controlar a comunicação entre diferentes origens (sites, aplicações e servidores).
+from pydantic import BaseModel, Field # é um comando do Python utilizado para importar dois recursos da biblioteca Pydantic, que serve para validar, organizar e verificar os dados recebidos pelo sistema.
+from groq import AsyncGroq # é um comando do Python utilizado para importar a classe AsyncGroq, da biblioteca Groq. A Groq oferece infraestrutura para executar modelos de inteligência artificial.
+from sqlalchemy.orm import Session # é um comando do Python utilizado para importar a classe Session, da biblioteca SQLAlchemy.
 
-from database import SessionLocal, engine, Base, Simulado, Questao, HistoricoDesempenho
+
+from database import SessionLocal, engine, Base, Simulado, Questao, HistoricoDesempenho # é um comando do Python utilizado para importar elementos de um arquivo chamado database.py.
 
 # ==========================================
 # 1. CONFIGURAÇÕES INICIAIS E CHAVE API
 # ==========================================
-load_dotenv()
+load_dotenv() # é uma função da biblioteca python-dotenv que serve para carregar as variáveis de ambiente armazenadas no arquivo .env para o Python.
 
 # SOLUÇÃO DO SEU ERRO: Tenta carregar do .env, se não achar, usa a sua chave original.
 # Assim o servidor NUNCA vai quebrar com aquele erro de ValueError no terminal.
-CHAVE_BACKUP = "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"
-GROQ_API_KEY = os.getenv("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", CHAVE_BACKUP)
+CHAVE_BACKUP = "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" # é uma variável Python que armazena uma chave de acesso (API Key), provavelmente utilizada para conectar seu sistema à inteligência artificial da Groq.
+GROQ_API_KEY = os.getenv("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", CHAVE_BACKUP) # Essa linha de código serve para buscar uma chave de acesso da Groq nas variáveis de ambiente e, caso não encontre, utilizar uma chave reserva (CHAVE_BACKUP).
 
-Base.metadata.create_all(bind=engine)
+Base.metadata.create_all(bind=engine) # é um comando da biblioteca SQLAlchemy utilizado para criar automaticamente as tabelas do banco de dados com base nos modelos definidos no Python.
 
-def get_db():
-    db = SessionLocal()
+def get_db(): # é uma função do Python utilizada, geralmente em projetos com FastAPI e SQLAlchemy, para fornecer uma sessão de conexão com o banco de dados.
+    db = SessionLocal() # é um comando do Python utilizado para criar uma sessão de comunicação com o banco de dados, usando o SQLAlchemy.
     try: yield db
     finally: db.close()
 
